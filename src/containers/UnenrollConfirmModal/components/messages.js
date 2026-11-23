@@ -17,7 +17,7 @@ const messages = defineMessages({
   refundNotice: {
     id: 'learner-dash.unenrollConfirm.confirm.refundNotice',
     description: 'Notice in the confirm unenroll modal explaining that refunds are no longer automatic',
-    defaultMessage: 'Unenrolling does not automatically issue a refund. To request one, use our {contactUsLink} within 7 days of your purchase.',
+    defaultMessage: 'Unenrolling does not automatically issue a refund. To request a refund for this course, please use the {contactUsLink}.',
   },
   confirmCancel: {
     id: 'learner-dash.unenrollConfirm.confirm.cancel',

@@ -56,7 +56,7 @@ describe('UnenrollConfirmModal ConfirmPane', () => {
       const notice = screen.getByTestId('refund-policy-notice');
       expect(notice).toBeInTheDocument();
       expect(notice).toHaveTextContent('Unenrolling does not automatically issue a refund.');
-      expect(notice).toHaveTextContent('within 7 days of your purchase');
+      expect(notice).toHaveTextContent('To request a refund for this course, please use the Contact Us form.');
       expect(screen.getByRole('link', { name: /Contact Us form/ }))
         .toHaveAttribute('href', 'http://lms.test/support/contact_us');
     });
