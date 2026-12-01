@@ -12,12 +12,20 @@ const messages = defineMessages({
     description: 'Text for confirm unenroll modal',
     defaultMessage: 'Are you sure you want to unenroll from the course {courseTitle} ?',
   },
-  // TODO: Placeholder copy until Legal/Compliance provides the approved refund policy wording (LP-1395).
-  // To swap in the final wording, change defaultMessage only; {contactUsLink} renders the Contact Us form link.
   refundNotice: {
     id: 'learner-dash.unenrollConfirm.confirm.refundNotice',
-    description: 'Notice in the confirm unenroll modal explaining that refunds are no longer automatic',
-    defaultMessage: 'Unenrolling does not automatically issue a refund. To request a refund for this course, please use the {contactUsLink}.',
+    description: 'Notice in the confirm unenroll modal explaining that refunds are no longer automatic. {contactUsLink} is a link reading "contact us here", {billingEmail} is the billing email address and {refundPolicyLink} reads "Refund Policy".',
+    defaultMessage: 'Refunds for un-enrollments are no longer processed automatically. Please {contactUsLink} or email us at {billingEmail} for a course or program refund. See our {refundPolicyLink} for details.',
+  },
+  refundNoticeNoEmail: {
+    id: 'learner-dash.unenrollConfirm.confirm.refundNoticeNoEmail',
+    description: 'Notice in the confirm unenroll modal explaining that refunds are no longer automatic, shown when no billing email is configured. {contactUsLink} is a link reading "contact us here" and {refundPolicyLink} reads "Refund Policy".',
+    defaultMessage: 'Refunds for un-enrollments are no longer processed automatically. Please {contactUsLink} for a course or program refund. See our {refundPolicyLink} for details.',
+  },
+  refundPolicy: {
+    id: 'learner-dash.unenrollConfirm.confirm.refundPolicy',
+    description: 'Link text for the Refund Policy section of the edX Terms of Service, used in the unenroll refund notice',
+    defaultMessage: 'Refund Policy',
   },
   confirmCancel: {
     id: 'learner-dash.unenrollConfirm.confirm.cancel',

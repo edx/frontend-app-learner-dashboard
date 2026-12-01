@@ -11,7 +11,7 @@ jest.mock('data/services/lms/urls', () => ({
 describe('ContactUsLink', () => {
   it('links to the LMS Contact Us page', () => {
     render(<IntlProvider locale="en"><ContactUsLink /></IntlProvider>);
-    const link = screen.getByRole('link', { name: new RegExp(messages.contactUsForm.defaultMessage) });
+    const link = screen.getByRole('link', { name: new RegExp(messages.contactUsHere.defaultMessage) });
     expect(link).toHaveAttribute('href', 'http://lms.test/support/contact_us');
   });
 });

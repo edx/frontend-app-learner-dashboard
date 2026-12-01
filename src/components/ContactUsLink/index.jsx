@@ -13,7 +13,7 @@ export const ContactUsLink = () => {
   const { formatMessage } = useIntl();
   return (
     <Hyperlink isInline target="_blank" destination={baseAppUrl(contactUsPath)}>
-      {formatMessage(messages.contactUsForm)}
+      {formatMessage(messages.contactUsHere)}
     </Hyperlink>
   );
 };
