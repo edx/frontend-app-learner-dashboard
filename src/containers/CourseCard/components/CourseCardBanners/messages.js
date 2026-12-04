@@ -101,6 +101,16 @@ const messages = defineMessages({
     description: 'Course has not started message',
     defaultMessage: 'You can\'t access this course just yet because the course hasn\'t started yet. The course will start on {startDate}.',
   },
+  certPassedButNotPurchased: {
+    id: 'learner-dash.courseCard.banners.certPassedButNotPurchased',
+    description: 'You passed this course on {date}. Your certificate will be issued when you resubscribe or purchase this course.',
+    defaultMessage: 'You passed this course on {date}. Your certificate will be issued when you resubscribe or purchase this course.',
+  },
+  LockCertButton: {
+    id: 'learner-dash.courseCard.banners.LockCertButton',
+    description: 'Certificate Locked',
+    defaultMessage: 'Certificate Locked',
+  },
 });
 
 export default messages;
