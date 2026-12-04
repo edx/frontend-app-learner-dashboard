@@ -50,6 +50,15 @@ export const CertificateBanner = ({ cardId }) => {
   const formatDate = useFormatDate();
   const { everPaid } = getCommonTrackingProps();
 
+  const issuedDate = certificate.issuedDate
+  ? new Date(certificate.issuedDate).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    })
+  : "N/A";
+
   const emailLink = address => <MailtoLink to={address}>{address}</MailtoLink>;
 
   if (certificate.isRestricted) {
@@ -66,7 +75,7 @@ export const CertificateBanner = ({ cardId }) => {
       return (
         <Banner variant="success" icon={CheckCircle}>
           {formatMessage(messages.certPassedButNotPurchased, {
-            date: certificate.issuedDate,
+            date: issuedDate,
           })}
           <>
             {'  '}
