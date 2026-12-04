@@ -74,7 +74,6 @@ export const CertificateBanner = ({ cardId }) => {
               disabled
               variant="outline-brand"
               size="sm"
-              style={{ maxWidth: '12.5rem' }}
             >
               {formatMessage(messages.LockCertButton)}
             </ActionButton>
