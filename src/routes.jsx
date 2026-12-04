@@ -3,6 +3,7 @@ import { redirect } from 'react-router-dom';
 
 import { dashboardRole } from './constants';
 import { getSubsInitApiUrl } from './data/services/lms/urls';
+import { setCommonTrackingProps } from './data/context/SubscriptionContext';
 
 // loader to check if the user has subscription access
 const subscriptionAccessLoader = async () => {
@@ -12,7 +13,8 @@ const subscriptionAccessLoader = async () => {
     if (data.userSubscription && data.userSubscription.isSubscriber && data.subscriptionEnabled) {
       throw redirect('/subscription-learner-dashboard');  //redirect to subscription learner dashboard if user have subscription access
     }
-  
+
+    setCommonTrackingProps(data);
     return null;
   } catch (error) {
     // Let redirect responses bubble up

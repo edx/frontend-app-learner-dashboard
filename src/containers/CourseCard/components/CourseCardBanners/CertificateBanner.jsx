@@ -12,6 +12,8 @@ import { utilHooks, useCourseData } from '@src/hooks';
 import Banner from '@src/components/Banner';
 
 import messages from './messages';
+import { getCommonTrackingProps } from '@src/data/context/SubscriptionContext';
+import ActionButton from '../CourseCardActions/ActionButton';
 
 const { useFormatDate } = utilHooks;
 
@@ -26,6 +28,7 @@ export const CertificateBanner = ({ cardId }) => {
     isArchived = false,
     minPassingGrade = 0,
     progressUrl = '',
+    mode= ''
   } = useMemo(() => ({
     isVerified: courseData?.enrollment?.isVerified,
     isAudit: courseData?.enrollment?.isAudit,
@@ -34,6 +37,7 @@ export const CertificateBanner = ({ cardId }) => {
     isArchived: courseData?.courseRun?.isArchived,
     minPassingGrade: Math.floor((courseData?.courseRun?.minPassingGrade ?? 0) * 100),
     progressUrl: baseAppUrl(courseData?.courseRun?.progressUrl || ''),
+    mode: courseData?.enrollment?.mode,
   }), [courseData]);
   const { supportEmail, billingEmail } = useMemo(
     () => ({
@@ -44,6 +48,7 @@ export const CertificateBanner = ({ cardId }) => {
   );
   const { formatMessage } = useIntl();
   const formatDate = useFormatDate();
+  const { everPaid } = getCommonTrackingProps();
 
   const emailLink = address => <MailtoLink to={address}>{address}</MailtoLink>;
 
@@ -57,6 +62,26 @@ export const CertificateBanner = ({ cardId }) => {
     );
   }
   if (certificate.isDownloadable) {
+    if (isAudit && !everPaid && mode === 'audit') {
+      return (
+        <Banner variant="success" icon={CheckCircle}>
+          {formatMessage(messages.certPassedButNotPurchased, {
+            date: certificate.issuedDate,
+          })}
+          <>
+            {'  '}
+            <ActionButton
+              disabled
+              variant="outline-brand"
+              size="sm"
+            >
+              {formatMessage(messages.LockCertButton)}
+            </ActionButton>
+          </>
+        </Banner>
+      );
+    }
+
     return (
       <Banner variant="success" icon={CheckCircle}>
         {formatMessage(messages.certReady)}
