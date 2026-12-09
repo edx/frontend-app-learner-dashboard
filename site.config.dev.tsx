@@ -15,6 +15,7 @@ const siteConfig: SiteConfig = {
   environment: EnvironmentTypes.DEVELOPMENT,
   commonAppConfig: {
     ENABLE_SUBSCRIPTION_SITE: true,
+    ENABLE_PROGRAMS: true,
   },
   apps: [
     shellApp,
