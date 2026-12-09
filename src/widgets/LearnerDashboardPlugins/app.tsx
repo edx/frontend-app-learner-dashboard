@@ -10,10 +10,23 @@ import CourseBanner from './course-banner';
 import CohesionWrapper from './cohesion-wrapper';
 import HelpChatbot from './chatbot';
 import UserCareerMenu from './career-menu';
+import RefundPolicyNotice from './refund-policy-notice';
+import { dashboardRole, subscriptionDashboardRole } from '../../constants';
 
 const app: App = {
   appId: 'org.openedx.frontend.app.learnerDashboard.plugins',
   slots: [
+    {
+      // Blocking refund policy popup (home.edx.org shows it in header_notice_slot). Subscribers are redirected
+      // from this dashboard to the subscription dashboard before it renders, so show it there too.
+      slotId: 'org.openedx.frontend.slot.header.main.v1',
+      id: 'org.openedx.frontend.widget.learnerDashboard.refundPolicyNotice.v1',
+      op: WidgetOperationTypes.APPEND,
+      component: RefundPolicyNotice,
+      condition: {
+        active: [dashboardRole, subscriptionDashboardRole],
+      },
+    },
     {
       slotId: 'org.openedx.frontend.slot.learnerDashboard.courseCardAction.v1',
       id: 'org.openedx.frontend.widget.learnerDashboard.upgradeButton.v1',
