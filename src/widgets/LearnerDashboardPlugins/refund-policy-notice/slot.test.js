@@ -1,4 +1,4 @@
-import { dashboardRole, subscriptionDashboardRole } from '@src/constants';
+import { dashboardRole } from '@src/constants';
 import pluginsApp from '../app';
 import RefundPolicyNotice from '.';
 
@@ -14,8 +14,7 @@ describe('refund policy notice widget registration', () => {
     expect(widget.component).toBe(RefundPolicyNotice);
   });
 
-  it('shows on the legacy and the subscription dashboards', () => {
-    expect(widget.condition.active).toEqual([dashboardRole, subscriptionDashboardRole]);
-    expect(subscriptionDashboardRole).toEqual('org.edx.frontend.subs.role.dashboard');
+  it('shows only on the learner dashboard', () => {
+    expect(widget.condition.active).toEqual([dashboardRole]);
   });
 });
