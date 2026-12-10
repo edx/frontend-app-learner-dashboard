@@ -73,7 +73,7 @@ describe('RefundPolicyNotice', () => {
     );
 
     const link = await screen.findByRole('link', { name: 'la política actualizada' });
-    expect(link).toHaveAttribute('href', 'https://example.com/terms');
+    expect(link).toHaveAttribute('href', 'https://example.com/terms#refund-policy');
     expect(screen.getByText(/Antes de continuar/)).toHaveTextContent('Antes de continuar, revisa la política actualizada.');
     expect(screen.getAllByText('Actualizaciones de nuestra política de reembolso').length).toBeGreaterThan(0);
   });
@@ -85,7 +85,7 @@ describe('RefundPolicyNotice', () => {
       renderNotice();
 
       const link = await screen.findByRole('link', { name: 'the updated policy' });
-      expect(link).toHaveAttribute('href', 'https://example.com/terms');
+      expect(link).toHaveAttribute('href', 'https://example.com/terms#refund-policy');
       expect(link).toHaveAttribute('target', '_blank');
     });
 
@@ -95,7 +95,7 @@ describe('RefundPolicyNotice', () => {
       renderNotice();
 
       const link = await screen.findByRole('link', { name: 'the updated policy' });
-      expect(link).toHaveAttribute('href', 'https://example.com/tos');
+      expect(link).toHaveAttribute('href', 'https://example.com/tos#refund-policy');
     });
 
     it('prefers TERMS_OF_SERVICE_URL over TOS_URL', async () => {
@@ -106,10 +106,30 @@ describe('RefundPolicyNotice', () => {
       renderNotice();
 
       const link = await screen.findByRole('link', { name: 'the updated policy' });
-      expect(link).toHaveAttribute('href', 'https://example.com/terms');
+      expect(link).toHaveAttribute('href', 'https://example.com/terms#refund-policy');
     });
 
-    it('shows plain text when no Terms of Service URL is configured', async () => {
+    it('uses REFUND_POLICY_URL as is, ahead of the Terms of Service URL', async () => {
+      getAppConfig.mockReturnValue({
+        REFUND_POLICY_URL: 'https://example.com/refunds#policy', TOS_URL: 'https://example.com/tos',
+      });
+      getRefundPolicyNotice.mockResolvedValue(NOTICE);
+      renderNotice();
+
+      const link = await screen.findByRole('link', { name: 'the updated policy' });
+      expect(link).toHaveAttribute('href', 'https://example.com/refunds#policy');
+    });
+
+    it('replaces an anchor already on the Terms of Service URL', async () => {
+      getAppConfig.mockReturnValue({ TOS_URL: 'https://example.com/tos#privacy' });
+      getRefundPolicyNotice.mockResolvedValue(NOTICE);
+      renderNotice();
+
+      const link = await screen.findByRole('link', { name: 'the updated policy' });
+      expect(link).toHaveAttribute('href', 'https://example.com/tos#refund-policy');
+    });
+
+    it('shows plain text when no URL is configured', async () => {
       getAppConfig.mockReturnValue({});
       getRefundPolicyNotice.mockResolvedValue(NOTICE);
       renderNotice();
