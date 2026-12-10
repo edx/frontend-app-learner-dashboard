@@ -1,4 +1,4 @@
-import { App, LinkMenuItem, WidgetOperationTypes, getAppConfig, helpButtonSlotOperation } from '@openedx/frontend-base';
+import { App, LinkMenuItem, WidgetOperationTypes, helpButtonSlotOperation } from '@openedx/frontend-base';
 
 import { appId, dashboardRole } from '../../constants';
 
@@ -46,7 +46,6 @@ const app: App = {
       ),
       condition: {
         active: [dashboardRole],
-        callback: () => getAppConfig(appId).ENABLE_PROGRAMS === true,
       }
     },
     {
