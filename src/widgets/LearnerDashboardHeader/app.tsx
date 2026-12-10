@@ -46,7 +46,6 @@ const app: App = {
       ),
       condition: {
         active: [dashboardRole],
-        callback: () => getAppConfig(appId).ENABLE_PROGRAMS === true,
       }
     },
     {
