@@ -17,6 +17,9 @@ module.exports = createLintConfig(
       'node_modules/*',
       '**/__mocks__/*',
       '**/__snapshots__/*',
+      'src/i18n/messages.ts',
+      'src/i18n/messages.d.ts',
+      'src/i18n/messages/**',
     ],
   },
 );
