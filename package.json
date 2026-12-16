@@ -43,7 +43,8 @@
     "prepack": "npm run clean && npm run build",
     "test": "openedx test --coverage --passWithNoTests",
     "translations:pull": "openedx translations:pull",
-    "watch:build": "nodemon --exec 'npm run build'"
+    "watch:build": "nodemon --exec 'npm run build'",
+    "prebuild": "npm run translations:pull"
   },
   "author": "Open edX",
   "license": "AGPL-3.0",
