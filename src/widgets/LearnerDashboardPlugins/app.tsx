@@ -45,16 +45,23 @@ const app: App = {
       component: ProgressiveProfilingEntry,
     },
     {
-      slotId: 'org.openedx.frontend.slot.learnerDashboard.enterpriseDashboardModal.v1',
+      // Must match the slot DashboardModalSlot renders, or the modal never shows (CR-8446).
+      slotId: 'org.openedx.frontend.slot.learnerDashboard.dashboardModal.v1',
       id: 'org.openedx.frontend.widget.learnerDashboard.enterpriseDashboardModal.v1',
       op: WidgetOperationTypes.PREPEND,
       component: EnterpriseDashboardModalWrapper,
     },
     {
-      slotId: 'org.openedx.frontend.slot.learnerDashboard.userDashboardMenu.v1',
+      // "Switch dashboard: Personal / <enterprise>" at the top of the header's user dropdown, as on
+      // home.edx.org. frontend-base (and the subscription dashboard's CustomAvatarMenu) render the
+      // dropdown items in header.authenticatedMenu.v1 (CR-8446).
+      slotId: 'org.openedx.frontend.slot.header.authenticatedMenu.v1',
       id: 'org.openedx.frontend.widget.learnerDashboard.userDashboardMenu.v1',
       op: WidgetOperationTypes.PREPEND,
       component: UserDashboardMenu,
+      condition: {
+        authenticated: true,
+      },
     },
     {
       slotId: 'org.openedx.frontend.slot.learnerDashboard.courseBanner.v1',
