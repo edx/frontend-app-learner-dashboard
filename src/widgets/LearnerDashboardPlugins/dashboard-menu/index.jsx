@@ -4,6 +4,7 @@ import {
   breakpoints, Dropdown, useWindowSize,
 } from '@openedx/paragon';
 import _ from 'lodash';
+import { appId } from '@src/constants';
 import { useInitializeLearnerHome } from '@src/data/hooks';
 
 import messages from './messages';
@@ -15,12 +16,12 @@ const UserDashboardMenu = () => {
   const dashboard = data?.enterpriseDashboard || {};
   const isMobile = width <= breakpoints.small.maxWidth;
 
-  if (getAppConfig().ENABLE_EDX_PERSONAL_DASHBOARD) {
+  if (getAppConfig(appId)?.ENABLE_EDX_PERSONAL_DASHBOARD) {
     if (!isMobile) {
       return (
         <>
           <Dropdown.Header>{formatMessage(messages.dashboardSwitch)}</Dropdown.Header>
-          <Dropdown.Item as="a" href="/edx-dashboard" className="active" key="item-dashboard">
+          <Dropdown.Item as="a" href="/learner-dashboard" className="active" key="item-dashboard">
             {formatMessage(messages.dashboardPersonal)}
           </Dropdown.Item>
           {!_.isEmpty(dashboard) && (
@@ -35,7 +36,7 @@ const UserDashboardMenu = () => {
     return (
       <>
         <li className="nav-item" key="item-dashboard">
-          <a href="/edx-dashboard" className="nav-link active">
+          <a href="/learner-dashboard" className="nav-link active">
             {formatMessage(messages.dashboardPersonal)}
           </a>
         </li>

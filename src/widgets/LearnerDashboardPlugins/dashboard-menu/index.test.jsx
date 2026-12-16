@@ -90,4 +90,25 @@ describe('User Dashboard Menu', () => {
     expect(screen.queryByText('Personal')).not.toBeInTheDocument();
     expect(screen.queryByText('SWITCH DASHBOARD')).not.toBeInTheDocument();
   });
+
+  it('links Personal to the learner-home dashboard route and the enterprise item to its portal (CR-8446)', () => {
+    (useInitializeLearnerHome).mockReturnValue({
+      data: { enterpriseDashboard: { url: 'https://enterprise.example.com/acme', label: 'Acme' } },
+    });
+
+    render(<UserDashboardMenu />);
+
+    expect(screen.getByText('Personal').closest('a')).toHaveAttribute('href', '/learner-dashboard');
+    expect(screen.getByText('Acme Dashboard').closest('a'))
+      .toHaveAttribute('href', 'https://enterprise.example.com/acme');
+    expect(getAppConfig).toHaveBeenCalledWith('org.openedx.frontend.app.learnerDashboard');
+  });
+
+  it('renders nothing instead of throwing when the app config is missing', () => {
+    (getAppConfig).mockReturnValue(undefined);
+
+    const { container } = render(<UserDashboardMenu />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
 });
