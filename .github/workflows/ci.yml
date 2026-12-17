@@ -30,6 +30,9 @@ jobs:
     - name: Lint
       run: npm run lint
 
+    - name: Language
+      run: npm run translations:pull
+
     - name: Test
       run: npm run test
 
