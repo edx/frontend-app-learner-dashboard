@@ -11,6 +11,7 @@ const siteConfig: SiteConfig = {
   lmsBaseUrl: 'http://localhost:18000',
   loginUrl: 'http://localhost:18000/login',
   logoutUrl: 'http://localhost:18000/logout',
+  languagePreferenceCookieName: 'openedx-language-preference',
 
   environment: EnvironmentTypes.DEVELOPMENT,
   commonAppConfig: {
